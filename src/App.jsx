@@ -1,37 +1,66 @@
 import { useState } from 'react';
-import PostList from './components/PostList';
+import { useTodoStore } from './store/todoStore';
 import './App.css';
 
-const VIEW_ALL = 'all';
-const VIEW_FIVE = 'five';
-
 function App() {
-  const [view, setView] = useState(VIEW_FIVE);
-  const limit = view === VIEW_FIVE ? 5 : null;
+  const [input, setInput] = useState('');
+  const tasks = useTodoStore((state) => state.tasks);
+  const addTask = useTodoStore((state) => state.addTask);
+  const toggleTask = useTodoStore((state) => state.toggleTask);
+  const removeTask = useTodoStore((state) => state.removeTask);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    addTask(input);
+    setInput('');
+  };
 
   return (
     <div className="app">
-      <header className="app__header">
-        <h1 className="app__title">Посты</h1>
-        <div className="app__toggle" role="group" aria-label="Количество постов">
-          <button
-            type="button"
-            className={view === VIEW_FIVE ? 'app__toggle-btn app__toggle-btn--active' : 'app__toggle-btn'}
-            onClick={() => setView(VIEW_FIVE)}
-          >
-            Первые 5
-          </button>
-          <button
-            type="button"
-            className={view === VIEW_ALL ? 'app__toggle-btn app__toggle-btn--active' : 'app__toggle-btn'}
-            onClick={() => setView(VIEW_ALL)}
-          >
-            Все посты
-          </button>
-        </div>
-      </header>
+      <h1 className="app__title">Список задач</h1>
 
-      <PostList limit={limit} />
+      <form className="todo-form" onSubmit={handleSubmit}>
+        <input
+          className="todo-form__input"
+          type="text"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder="Новая задача…"
+          aria-label="Текст задачи"
+        />
+        <button className="todo-form__submit" type="submit">
+          Добавить
+        </button>
+      </form>
+
+      {tasks.length === 0 ? (
+        <p className="todo-empty">Пока нет задач — добавьте первую.</p>
+      ) : (
+        <ul className="todo-list">
+          {tasks.map((task) => (
+            <li key={task.id} className="todo-list__item">
+              <label className="todo-list__label">
+                <input
+                  type="checkbox"
+                  checked={task.completed}
+                  onChange={() => toggleTask(task.id)}
+                />
+                <span className={task.completed ? 'todo-list__text todo-list__text--done' : 'todo-list__text'}>
+                  {task.text}
+                </span>
+              </label>
+              <button
+                type="button"
+                className="todo-list__delete"
+                onClick={() => removeTask(task.id)}
+                aria-label={`Удалить задачу: ${task.text}`}
+              >
+                Удалить
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
