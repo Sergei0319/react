@@ -1,6 +1,6 @@
-# ArticlePreview (TypeScript)
+# Управление проектами (Immer)
 
-Компонент краткой карточки статьи с типизированными пропсами.
+Приложение для проектов с вложенными задачами. Состояние обновляется через `useState` и `produce` из **Immer**.
 
 ## Запуск
 
@@ -9,18 +9,14 @@ npm install
 npm run dev
 ```
 
-## Задача
+## Функционал
 
-Интерфейс `ArticlePreviewProps`:
-
-- `title: string`
-- `author: string`
-- `commentsCount: number`
-- `publishedAt: string` (формат DD.MM.YYYY)
-
-В карточке: заголовок, автор, число комментариев, дата публикации. В `App.tsx` — несколько экземпляров с разными данными.
+- Добавление проекта (название)
+- Добавление задачи в выбранный проект (форма внутри карточки проекта)
+- Отметка задачи выполненной
+- Удаление задачи
 
 ## Структура
 
-- `src/components/ArticlePreview/ArticlePreview.tsx`
-- `src/App.tsx`
+- `src/types.ts` — типы `Project` и `Task`
+- `src/App.tsx` — состояние и UI
