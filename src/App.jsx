@@ -1,37 +1,37 @@
 import { useState } from 'react';
-import UserCard from './components/UserCard/UserCard';
+import PostList from './components/PostList';
 import './App.css';
 
-const COLORS = ['#d4edda', '#cce5ff', '#f8d7da', '#fff3cd', '#e2d5f1'];
+const VIEW_ALL = 'all';
+const VIEW_FIVE = 'five';
 
 function App() {
-  const [age, setAge] = useState(29);
-  const [color, setColor] = useState(COLORS[0]);
-
-  const handleAgeChange = () => {
-    setAge((prev) => prev + 1);
-  };
-
-  const handleColorChange = () => {
-    setColor((prev) => {
-      const currentIndex = COLORS.indexOf(prev);
-      const nextIndex = (currentIndex + 1) % COLORS.length;
-      return COLORS[nextIndex];
-    });
-  };
+  const [view, setView] = useState(VIEW_FIVE);
+  const limit = view === VIEW_FIVE ? 5 : null;
 
   return (
     <div className="app">
-      <div className="app__buttons">
-        <button type="button" onClick={handleAgeChange}>
-          Изменить возраст
-        </button>
-        <button type="button" onClick={handleColorChange}>
-          Изменить цвет карточки
-        </button>
-      </div>
+      <header className="app__header">
+        <h1 className="app__title">Посты</h1>
+        <div className="app__toggle" role="group" aria-label="Количество постов">
+          <button
+            type="button"
+            className={view === VIEW_FIVE ? 'app__toggle-btn app__toggle-btn--active' : 'app__toggle-btn'}
+            onClick={() => setView(VIEW_FIVE)}
+          >
+            Первые 5
+          </button>
+          <button
+            type="button"
+            className={view === VIEW_ALL ? 'app__toggle-btn app__toggle-btn--active' : 'app__toggle-btn'}
+            onClick={() => setView(VIEW_ALL)}
+          >
+            Все посты
+          </button>
+        </div>
+      </header>
 
-      <UserCard name="Иван Петров" age={age} color={color} />
+      <PostList limit={limit} />
     </div>
   );
 }
