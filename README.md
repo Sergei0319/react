@@ -1,6 +1,6 @@
-# TodoList и AddTodo (React.memo)
+# Маршруты и middleware авторизации
 
-Два компонента: форма добавления и список. При новой задаче перерисовывается список, форма — нет.
+Три страницы с `react-router-dom` и универсальным компонентом `ProtectedRoute`.
 
 ## Запуск
 
@@ -9,19 +9,22 @@ npm install
 npm run dev
 ```
 
-Откройте консоль браузера и React Developer Tools (вкладка Components → «Highlight updates»).
+## Маршруты
 
-## Оптимизация
+| Путь | Доступ |
+|------|--------|
+| `/` | всем |
+| `/profile` | только после входа |
+| `/settings` | только после входа |
 
-- Список `todos` только в `App`; в `AddTodo` передаётся стабильный `onAdd` через `useCallback`
-- `AddTodo` обёрнут в `React.memo` — при изменении `todos` props формы не меняются
-- `TodoList` получает `todos` и обновляется при добавлении
-- В каждом компоненте `console.log` с именем для отслеживания рендеров
+## Авторизация
 
-В dev-режиме Strict Mode может вызывать двойной лог — это нормально.
+- Состояние `isAuthenticated` в `AuthContext`
+- `ProtectedRoute` перенаправляет на `/?auth=required` и передаёт `state.authRequired`
+- На главной показывается предупреждение; кнопка **Войти** выставляет `isAuthenticated` в `true`
 
 ## Структура
 
-- `src/components/AddTodo/AddTodo.tsx`
-- `src/components/TodoList/TodoList.tsx`
-- `src/App.tsx`
+- `src/components/ProtectedRoute.tsx`
+- `src/context/AuthContext.tsx`
+- `src/pages/HomePage.tsx`, `ProfilePage.tsx`, `SettingsPage.tsx`
