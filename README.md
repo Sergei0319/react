@@ -1,6 +1,6 @@
-# Список задач (React Query)
+# TodoList и AddTodo (React.memo)
 
-Todo list с загрузкой с JSONPlaceholder и добавлением через `useMutation`.
+Два компонента: форма добавления и список. При новой задаче перерисовывается список, форма — нет.
 
 ## Запуск
 
@@ -9,16 +9,19 @@ npm install
 npm run dev
 ```
 
-## Функционал
+Откройте консоль браузера и React Developer Tools (вкладка Components → «Highlight updates»).
 
-- `useQuery` — список задач
-- `useMutation` + `invalidateQueries` — добавление и обновление кеша
-- Состояния загрузки и ошибок (список и форма)
+## Оптимизация
 
-Новые задачи имитируют запись (`setTimeout`) и хранятся локально в API-слое, так как JSONPlaceholder не сохраняет POST.
+- Список `todos` только в `App`; в `AddTodo` передаётся стабильный `onAdd` через `useCallback`
+- `AddTodo` обёрнут в `React.memo` — при изменении `todos` props формы не меняются
+- `TodoList` получает `todos` и обновляется при добавлении
+- В каждом компоненте `console.log` с именем для отслеживания рендеров
+
+В dev-режиме Strict Mode может вызывать двойной лог — это нормально.
 
 ## Структура
 
-- `src/api/todos.ts`
-- `src/components/TodoForm.tsx`, `TodoList.tsx`
+- `src/components/AddTodo/AddTodo.tsx`
+- `src/components/TodoList/TodoList.tsx`
 - `src/App.tsx`

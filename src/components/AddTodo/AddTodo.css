@@ -1,0 +1,26 @@
+.add-todo {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.add-todo__input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.add-todo__button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.add-todo__button:hover {
+  background: #1d4ed8;
+}
