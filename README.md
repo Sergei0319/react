@@ -1,6 +1,6 @@
-# Список задач (Zustand)
+# Локализация (react-intl)
 
-Приложение для управления задачами: состояние хранится в **Zustand store**.
+Демонстрация **en**, **ru** и **fr**: приветствие, время и валюта с учётом локали.
 
 ## Запуск
 
@@ -9,19 +9,19 @@ npm install
 npm run dev
 ```
 
-Сборка: `npm run build`, предпросмотр: `npm run preview`.
-
 ## Функционал
 
-- Добавление задачи по тексту
-- Отметка задачи как выполненной (чекбокс)
-- Удаление задачи
+- `FormattedMessage` — локализованный заголовок-приветствие
+- `FormattedTime` — часы и минуты для текущего времени
+- `FormattedNumber` с `style="currency"`: USD (en), RUB (ru), EUR (fr)
+- Кнопки переключения языка
 
 ## Структура
 
-- `src/store/todoStore.js` — store Zustand (`tasks`, `addTask`, `toggleTask`, `removeTask`)
-- `src/App.jsx` — поле ввода, кнопка добавления, список с чекбоксами и удалением
+- `src/i18n/messages.js` — тексты и настройки локалей
+- `src/App.jsx` — `IntlProvider` и UI
 
-## Другие ветки
+## Другие ветки в репозитории
 
-- **`react`** — приложение с постами и React Query (JSONPlaceholder)
+- **`react`** — посты (React Query)
+- **`todo`** — список задач (Zustand)
